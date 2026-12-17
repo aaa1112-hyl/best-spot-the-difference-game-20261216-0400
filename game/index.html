@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harbor Lights Duo — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <header id="masthead">
+    <div id="titleBlock">
+      <h1>Harbor Lights Duo</h1>
+      <p id="tagline">Spot the difference · three painted scenes, twenty-nine sneaky changes</p>
+    </div>
+    <nav id="sceneTabs" aria-label="Choose a scene">
+      <button type="button" class="tab" data-scene="0">1 · Harbor Dawn</button>
+      <button type="button" class="tab" data-scene="1">2 · Market Square</button>
+      <button type="button" class="tab" data-scene="2">3 · Observatory</button>
+    </nav>
+  </header>
+
+  <section id="hud" aria-label="Game status">
+    <div class="hudCell" id="sceneCell">
+      <span class="hudLabel" id="sceneSub">Scene 1 · warm-up tide</span>
+      <strong id="sceneName">Harbor Dawn</strong>
+      <span id="progressDots" aria-label="Scene progress"></span>
+    </div>
+    <div class="hudCell" id="remainingCell">
+      <strong id="remainingNum">9</strong>
+      <span class="hudLabel" id="remainingLabel">differences left</span>
+      <span id="foundPips" aria-label="Differences found"></span>
+    </div>
+    <div class="hudCell statsCell">
+      <span class="stat"><label>Time</label><strong id="timerText">0:00</strong></span>
+      <span class="stat"><label>Score</label><strong id="scoreText">0</strong></span>
+      <span class="stat"><label>Misses</label><strong id="mistakeText">0</strong></span>
+      <span class="stat"><label>Best</label><strong id="bestText">—</strong></span>
+    </div>
+    <div class="hudCell" id="controlsCell">
+      <button type="button" id="hintBtn">Hint (H) · <span id="hintText">3</span></button>
+      <button type="button" id="restartBtn">Restart (R)</button>
+      <button type="button" id="nextBtn">Next scene (N)</button>
+    </div>
+  </section>
+
+  <section id="panels">
+    <figure class="panelFigure">
+      <canvas id="panelLeft" width="560" height="420" aria-label="Original picture"></canvas>
+      <figcaption>Original</figcaption>
+    </figure>
+    <div id="versusBadge" aria-hidden="true">vs</div>
+    <figure class="panelFigure">
+      <canvas id="panelRight" width="560" height="420" aria-label="Changed picture"></canvas>
+      <figcaption>Changed copy — click either picture</figcaption>
+    </figure>
+    <div id="banner" hidden>
+      <h2 id="bannerTitle">Scene complete!</h2>
+      <p id="bannerText"></p>
+      <button type="button" id="bannerBtn">Next scene</button>
+    </div>
+    <div id="toast" hidden></div>
+  </section>
+
+  <footer id="helpBar">
+    <span><b>Mouse</b> click a difference in either picture</span>
+    <span><b>Arrows + Enter</b> keyboard crosshair</span>
+    <span><b>Tab</b> switch picture</span>
+    <span><b>H</b> hint</span>
+    <span><b>1–3</b> scenes</span>
+    <span><b>R</b> restart</span>
+    <span>Wrong guesses cost <b>+5s</b> and <b>40 pts</b></span>
+  </footer>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
